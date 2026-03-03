@@ -1,0 +1,191 @@
+* {
+  padding: 0;
+  margin: 0;
+}
+
+:root {
+  --pomodoro-color: #ba4949;
+  --pomodoro-secondary-color: #c15b5b;
+  --pomodoro-btn-color: #9b5050;
+  --short-break-color: #38858a;
+  --short-break-secondary-color: #4c9195;
+  --short-break-btn-color: #397478;
+  --long-break-color: #356a92;
+  --long-break-secondary-color: #49799d;
+  --long-break-btn-color: #3e6785;
+}
+
+button {
+  border-radius: 5px;
+  padding: 5px;
+  color: white;
+  cursor: pointer;
+  border: 1px solid;
+}
+
+nav {
+  & ul {
+    list-style: none;
+    display: flex;
+    justify-content: flex-end;
+    flex-flow: row nowrap;
+    gap: 1rem;
+  }
+}
+
+#modal {
+  height: 70px;
+  background-color: white;
+  max-width: 400px;
+  width: 95%;
+  position: absolute;
+  color: black;
+  padding: 2rem;
+  top: 12%;
+}
+
+main {
+  height: 100vh;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  flex-flow: column wrap;
+
+  & .hidden {
+    visibility: hidden;
+  }
+
+  & #timer {
+    font-size: 5rem;
+    align-items: center;
+    justify-content: center;
+  }
+  & .timer-container {
+    display: flex;
+    flex-flow: column wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 20px 5px;
+    height: 240px;
+    width: 360px;
+  }
+
+  & #start-btn {
+    background-color: white;
+    padding: 1rem 3rem;
+    font-size: 1.5rem;
+    border-bottom: solid 5px #ebebeb;
+    align-self: center;
+    min-width: 12rem;
+  }
+
+  & #start-btn.start-btn-clicked {
+    border-bottom: none;
+    transform: translateY(5px);
+  }
+  & .start-btn-container {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    justify-content: center;
+    min-height: 80px;
+    width: 100%;
+  }
+
+  & .spacer {
+    width: 40px;
+  }
+
+  & #sessions-display {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 5px;
+    padding: 1rem;
+  }
+
+  & #sessions-display > :first-child {
+    color: rgb(177, 174, 174);
+  }
+
+  & #sessions-display > :last-child {
+    font-size: 1.25rem;
+  }
+}
+
+main[data-pomodoro="POMODORO"] {
+  background-color: var(--pomodoro-color);
+  transition: 1s;
+
+  .timer-container {
+    background-color: var(--pomodoro-secondary-color);
+    transition: 1s;
+  }
+
+  .active {
+    background-color: var(--pomodoro-btn-color);
+    border-color: var(--pomodoro-btn-color);
+  }
+
+  button {
+    background-color: var(--pomodoro-secondary-color);
+    border-color: var(--pomodoro-secondary-color);
+    transition: 1s;
+  }
+
+  #start-btn {
+    color: var(--pomodoro-color);
+  }
+}
+
+main[data-pomodoro="SHORT-BREAK"] {
+  background-color: var(--short-break-color);
+  transition: 1s;
+
+  .timer-container {
+    background-color: var(--short-break-secondary-color);
+    transition: 1s;
+  }
+
+  .active {
+    background-color: var(--short-break-btn-color);
+    border-color: var(--short-break-btn-color);
+    transition: 1s;
+  }
+
+  button {
+    background-color: var(--short-break-secondary-color);
+    border-color: var(--short-break-secondary-color);
+    transition: 1s;
+  }
+
+  #start-btn {
+    color: var(--short-break-color);
+  }
+}
+
+main[data-pomodoro="LONG-BREAK"] {
+  background-color: var(--long-break-color);
+  transition: 1s;
+
+  .timer-container {
+    background-color: var(--long-break-secondary-color);
+    transition: 1s;
+  }
+
+  .active {
+    background-color: var(--long-break-btn-color);
+    border-color: var(--long-break-btn-color);
+  }
+  button {
+    background-color: var(--long-break-secondary-color);
+    border: 1px solid var(--long-break-secondary-color);
+    transition: 1s;
+  }
+
+  #start-btn {
+    color: var(--long-break-color);
+  }
+}

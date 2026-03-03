@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css" />
+  <title>Timer</title>
+</head>
+
+<main data-pomodoro="POMODORO">
+  <div id="modal" class="hidden"></div>
+  <div>
+    <nav>
+      <ul>
+        <li id="settings">Settings</li>
+        <li>Sign In</li>
+        <li>Log In</li>
+      </ul>
+    </nav>
+    <h1>Pomodoro Clone</h1>
+    <div class="timer-container">
+      <div class="btns-container">
+        <button id="pomodoro-btn" class="btn-mode active" data-mode="POMODORO">Pomodoro</button>
+        <button id="short-break-btn" class="btn-mode" data-mode="SHORT-BREAK">Short Break</button>
+        <button id="long-break-btn" class="btn-mode" data-mode="LONG-BREAK">Long Break</button>
+      </div>
+      <div id="timer">
+        <span id="timer-display"><b>25:00</b></span>
+      </div>
+      <div class="start-btn-container">
+        <div class="spacer"></div>
+        <button id="start-btn">START</button>
+        <div class="skip-btn-container">
+          <button id="skip-btn">SKIP</button>
+        </div>
+      </div>
+    </div>
+    <div id="sessions-display">
+      <p id="session-counter">#1</p>
+      <p id="status-message">Study Time</p>
+    </div>
+  </div>
+
+</main>
+</body>
+
+</html>
